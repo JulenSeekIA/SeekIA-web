@@ -11,6 +11,16 @@
       "permanent": false
     },
     {
+      "source": "/demo/lydlais",
+      "destination": "https://paneln8n.seekialabs.com/webhook/lydlais-demo/chat",
+      "permanent": false
+    },
+    {
+      "source": "/demo/lydlais/",
+      "destination": "https://paneln8n.seekialabs.com/webhook/lydlais-demo/chat",
+      "permanent": false
+    },
+    {
       "source": "/demo/:lead",
       "destination": "https://paneln8n.seekialabs.com/webhook/demo/estetica/:lead",
       "permanent": false
