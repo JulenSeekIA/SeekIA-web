@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo para instaladoras: el asistente que contesta a los contactos de vuestros anuncios | SeekIA</title>
+<meta name="description" content="Probad cómo contesta el asistente a un contacto de un anuncio de placas solares: pide la factura, da un precio orientativo y deja la visita en la agenda.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SeekIA">
+<meta property="og:title" content="Probadlo como si fuerais un cliente de vuestro anuncio">
+<meta property="og:description" content="El asistente contesta al momento, pide la factura de la luz, da un precio orientativo y deja la visita en la agenda.">
+<meta property="og:image" content="https://seekialabs.com/assets/og.png">
+<meta name="theme-color" content="#F5F3ED">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/favicon-180.png">
+<link rel="preconnect" href="https://paneln8n.seekialabs.com" crossorigin>
+<link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/instaladoras/demo.css?v=2">
+</head>
+<body>
+
+<header class="cab">
+  <a href="/" class="logo"><img src="/assets/logo-cactus.png" alt="" width="142" height="200">SeekIA</a>
+  <a class="cab__julen" href="https://wa.me/34621071382?text=Hola%20Julen%2C%20he%20probado%20la%20demo%20de%20instaladoras" rel="noopener">Escribir a Julen</a>
+</header>
+
+<main class="demo">
+  <div class="demo__texto">
+    <h1>Probadlo como si fuerais un cliente que ha visto vuestro anuncio</h1>
+    <p class="entrada">Ejemplo Solar es una instaladora inventada, con precios de ejemplo. Rellenad su formulario y contestad desde el móvil. El asistente os escribe al momento, os pide la factura de la luz, os da un precio orientativo y, si encaja, os deja la visita en la agenda.</p>
+
+    <section class="hoja" aria-labelledby="hoja-t">
+      <h2 id="hoja-t">Hoja de visita de Ejemplo Solar</h2>
+      <p class="hoja__nota">Se rellena sola mientras habláis. Es lo que le llegaría al instalador.</p>
+      <dl class="hoja__filas" aria-live="polite">
+        <div data-f="cliente"><dt>Cliente</dt><dd>—</dd></div>
+        <div data-f="municipio"><dt>Municipio</dt><dd>—</dd></div>
+        <div data-f="interes"><dt>Le interesa</dt><dd>—</dd></div>
+        <div data-f="vivienda"><dt>Vivienda</dt><dd>—</dd></div>
+        <div data-f="respuesta"><dt>Primera respuesta</dt><dd>—</dd></div>
+        <div data-f="factura"><dt>Factura</dt><dd>—</dd></div>
+        <div data-f="encaja"><dt>Lo que le encaja</dt><dd>—</dd></div>
+        <div data-f="precio"><dt>Precio orientativo</dt><dd>—</dd></div>
+        <div data-f="visita"><dt>Visita</dt><dd>—</dd></div>
+        <div data-f="direccion"><dt>Dirección</dt><dd>—</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <div class="demo__movil">
+    <div class="movil" id="movil">
+      <div class="movil__estado" aria-hidden="true"><span class="js-hora">21:40</span><span class="movil__iconos"><i></i><i></i><i></i></span></div>
+
+      <!-- Pantalla 1: el anuncio con su formulario -->
+      <section class="pant pant--form" id="pant-form" aria-label="Formulario del anuncio">
+        <div class="anuncio">
+          <div class="anuncio__cab">
+            <span class="avatar" aria-hidden="true"></span>
+            <span><b>Ejemplo Solar</b><small>Publicidad</small></span>
+          </div>
+          <p class="anuncio__txt">Mira cuánto ahorrarías con placas en tu casa. Mándanos tu factura y te damos un precio orientativo al momento.</p>
+          <div class="anuncio__placas" aria-hidden="true"></div>
+        </div>
+        <form class="form" id="form" novalidate>
+          <h2>Pide información</h2>
+          <label>Nombre<input name="nombre" autocomplete="off" maxlength="60" placeholder="Por ejemplo, Mikel" required></label>
+          <label>Municipio<input name="municipio" autocomplete="off" maxlength="60" placeholder="Por ejemplo, Tolosa" required></label>
+          <label>Qué te interesa
+            <select name="interes">
+              <option value="placas">Placas solares</option>
+              <option value="placas_bateria" selected>Placas solares con batería</option>
+              <option value="aerotermia">Aerotermia</option>
+              <option value="cargador">Cargador para coche eléctrico</option>
+              <option value="bateria">Batería para mis placas</option>
+            </select>
+          </label>
+          <label>Tipo de vivienda
+            <select name="vivienda">
+              <option>Casa o adosado</option>
+              <option>Piso</option>
+              <option>Local o nave</option>
+            </select>
+          </label>
+          <p class="form__aviso">En un anuncio real aquí van también el teléfono y el correo. En la demo no hacen falta.</p>
+          <button class="form__enviar" type="submit">Enviar</button>
+          <p class="form__error" id="form-error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <!-- Pantalla 2: el chat -->
+      <section class="pant pant--chat" id="pant-chat" aria-label="Conversación con Ejemplo Solar" hidden>
+        <div class="chat__cab">
+          <span class="avatar" aria-hidden="true"></span>
+          <span><b>Ejemplo Solar</b><small id="chat-estado">asistente virtual</small></span>
+        </div>
+        <div class="chat__hilo" id="hilo" role="log" aria-live="polite"></div>
+        <div class="chat__atajo" id="atajo" hidden>
+          <button type="button" id="factura-ejemplo">Mandar la factura de ejemplo</button>
+        </div>
+        <form class="chat__barra" id="barra" autocomplete="off">
+          <label class="chat__clip" title="Mandar una foto">
+            <input type="file" id="foto" accept="image/*">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5 12.6 19.9a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span class="oculto">Mandar una foto</span>
+          </label>
+          <input class="chat__input" id="texto" maxlength="800" placeholder="Escribe un mensaje" aria-label="Mensaje">
+          <button class="chat__enviar" type="submit" aria-label="Enviar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+      </section>
+    </div>
+    <p class="movil__pie">Contesta un asistente de IA. No pongáis datos reales: lo que escribís se guarda para revisar la demo (<a href="/privacidad.html">privacidad</a>). <button type="button" class="js-reiniciar" hidden>Empezar de nuevo</button></p>
+  </div>
+</main>
+
+<section class="cierre">
+  <img src="/assets/v6/julen-mini.webp" alt="Julen Jiménez" width="96" height="96">
+  <div>
+    <h2>Con vuestros servicios, vuestros precios y vuestra agenda</h2>
+    <p>Os lo monto para vuestra instaladora y lo probáis desde vuestro móvil antes de decidir nada. Si os encaja, contestad al correo o escribidme.</p>
+    <a class="boton" href="https://wa.me/34621071382?text=Hola%20Julen%2C%20he%20probado%20la%20demo%20de%20instaladoras" rel="noopener">Escribir a Julen por WhatsApp</a>
+    <p class="firma">Julen Jiménez, de SeekIA. Donostia.</p>
+  </div>
+</section>
+
+<footer class="pie"><a href="/">seekialabs.com</a><a href="/privacidad.html">Privacidad</a><a href="/aviso-legal.html">Aviso legal</a></footer>
+
+<script src="/instaladoras/demo.js?v=2" defer></script>
+</body>
+</html>

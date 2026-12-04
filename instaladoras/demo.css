@@ -1,0 +1,162 @@
+/* Demo para instaladoras (seekialabs.com/instaladoras). Marca v6: papel, tinta, Bricolage.
+   El móvil va en letra de sistema para que parezca un teléfono de verdad. */
+@font-face { font-family: 'Bricolage Grotesque'; src: url('/assets/fonts/bricolage-grotesque.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+
+:root {
+  --papel: #F5F3ED;
+  --hoja: #FFFDF8;
+  --tinta: #17160F;
+  --gris: #5E5A4E;
+  --renglon: #DCD6C8;
+  --solar: #22364C;          /* el color de Ejemplo Solar: azul de célula fotovoltaica */
+  --chat: #ECE7DC;
+  --yo: #DDEBC4;             /* burbuja de quien prueba */
+  --luz: #F4E6AE;            /* el renglón que se acaba de rellenar */
+  --f: 'Bricolage Grotesque', system-ui, sans-serif;
+  --f-movil: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 1.0625rem/1.55 var(--f); }
+a { color: inherit; }
+:focus-visible { outline: 2.5px solid var(--tinta); outline-offset: 3px; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+button { font: inherit; }
+
+/* ============ cabecera ============ */
+.cab { display: flex; align-items: center; justify-content: space-between; max-width: 1180px; margin: 0 auto; padding: 18px 28px; }
+.logo { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; text-decoration: none; }
+.logo img { width: auto; height: 30px; }
+.cab__julen { font-weight: 600; text-decoration: none; border-bottom: 1.5px solid currentColor; padding-bottom: 1px; }
+
+/* ============ demo: texto + móvil ============ */
+.demo { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 64px; max-width: 1180px; margin: 0 auto; padding: 28px 28px 80px; align-items: start; }
+h1 { font-size: clamp(2.2rem, 3.6vw, 3.15rem); line-height: 1.06; letter-spacing: -0.022em; font-weight: 620; margin: 8px 0 22px; max-width: 17ch; }
+.entrada { font-size: 1.1875rem; line-height: 1.5; color: #2D2B22; max-width: 36em; margin: 0 0 44px; }
+
+/* La hoja de visita: un parte con renglones */
+.hoja { background: var(--hoja); border: 1px solid var(--renglon); border-radius: 4px; padding: 26px 28px 14px; max-width: 620px; box-shadow: 0 1px 0 var(--renglon), 0 18px 40px -28px rgba(23, 22, 15, 0.35); }
+.hoja h2 { font-size: 1.3rem; letter-spacing: -0.02em; font-weight: 650; margin: 0; }
+.hoja__nota { margin: 4px 0 14px; color: var(--gris); font-size: 1rem; }
+.hoja__filas { margin: 0; }
+.hoja__filas > div { display: grid; grid-template-columns: 11.5em minmax(0, 1fr); gap: 16px; padding: 10px 6px; border-top: 1px solid var(--renglon); transition: background-color 1.6s ease; }
+.hoja__filas dt { color: var(--gris); }
+.hoja__filas dd { margin: 0; font-weight: 550; white-space: pre-line; }
+.hoja__filas > div.vacio dd { color: #A39E90; font-weight: 400; }
+.hoja__filas > div.recien { background: var(--luz); transition: none; }
+
+/* ============ el móvil ============ */
+.demo__movil { position: sticky; top: 18px; }
+.movil {
+  position: relative; display: flex; flex-direction: column; width: 400px; height: min(800px, calc(100vh - 92px)); min-height: 600px;
+  background: var(--chat); border: 11px solid var(--tinta); border-radius: 46px; overflow: hidden;
+  font-family: var(--f-movil); font-size: 15.5px; line-height: 1.38; color: #111;
+  box-shadow: 0 30px 60px -30px rgba(23, 22, 15, 0.55);
+}
+.movil__estado { flex: none; display: flex; justify-content: space-between; align-items: center; height: 34px; padding: 4px 26px 0; font-size: 14px; font-weight: 600; background: var(--solar); color: #fff; }
+.movil__iconos { display: inline-flex; gap: 4px; align-items: flex-end; }
+.movil__iconos i { display: block; width: 4px; background: currentColor; border-radius: 1px; }
+.movil__iconos i:nth-child(1) { height: 6px; } .movil__iconos i:nth-child(2) { height: 9px; } .movil__iconos i:nth-child(3) { height: 12px; }
+.movil__pie { width: 400px; margin: 14px 0 0; font-size: 0.9375rem; line-height: 1.45; color: var(--gris); }
+.movil__pie button[hidden] { display: none; }
+.movil__pie button { display: block; margin-top: 8px; padding: 0; border: 0; background: none; color: var(--tinta); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+.pant { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.pant[hidden] { display: none; }
+
+.avatar { flex: none; width: 38px; height: 38px; border-radius: 50%; background: #F2C14E; position: relative; }
+.avatar::after { content: ''; position: absolute; inset: 11px; border-radius: 50%; background: var(--solar); box-shadow: 0 0 0 3px #F2C14E, 0 0 0 5px var(--solar); }
+
+/* Pantalla 1 · anuncio y formulario */
+.pant--form { overflow-y: auto; background: #fff; }
+.anuncio { padding: 14px 16px 0; }
+.anuncio__cab { display: flex; gap: 10px; align-items: center; }
+.anuncio__cab b { display: block; font-size: 15px; }
+.anuncio__cab small { color: #65676B; font-size: 13px; }
+.anuncio__txt { margin: 8px 0 10px; }
+.anuncio__placas {
+  height: 92px; border-radius: 6px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 46px, rgba(255, 255, 255, 0.5) 46px 48px),
+    repeating-linear-gradient(0deg, transparent 0 30px, rgba(255, 255, 255, 0.5) 30px 32px),
+    linear-gradient(160deg, #2E4A66 0%, #1B2C40 70%, #16222F 100%);
+  transform: perspective(500px) rotateX(18deg); transform-origin: bottom;
+}
+.form { padding: 14px 16px 20px; }
+.form h2 { font-size: 18px; margin: 0 0 10px; }
+.form label { display: block; font-size: 13.5px; color: #444; margin-bottom: 9px; }
+.form input, .form select { display: block; width: 100%; margin-top: 5px; padding: 10px 12px; border: 1px solid #CCD0D5; border-radius: 6px; background: #F5F6F7; font: 16px var(--f-movil); color: #111; }
+.form input:focus, .form select:focus { outline: 2px solid var(--solar); outline-offset: 0; background: #fff; }
+.form__aviso { font-size: 12.5px; color: #65676B; margin: 2px 0 12px; }
+.form__enviar { width: 100%; padding: 13px; border: 0; border-radius: 6px; background: var(--solar); color: #fff; font: 600 16px var(--f-movil); cursor: pointer; }
+.form__enviar:disabled { opacity: 0.6; cursor: wait; }
+.form__error { color: #B3261E; font-size: 14px; margin: 10px 0 0; }
+
+/* Pantalla 2 · chat */
+.chat__cab { flex: none; display: flex; gap: 10px; align-items: center; padding: 8px 14px 10px; background: var(--solar); color: #fff; }
+.chat__cab b { display: block; font-size: 16px; }
+.chat__cab small { font-size: 12.5px; opacity: 0.8; }
+.chat__hilo { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 12px 8px; display: flex; flex-direction: column; gap: 6px; scroll-behavior: smooth; }
+.nota { align-self: center; margin: 4px 0 8px; padding: 5px 10px; background: rgba(255, 253, 248, 0.85); border-radius: 7px; font-size: 12.5px; color: #555; text-align: center; max-width: 88%; }
+.burb { position: relative; max-width: 82%; padding: 7px 10px 18px; border-radius: 10px; background: #fff; box-shadow: 0 1px 0.5px rgba(0, 0, 0, 0.13); white-space: pre-wrap; word-wrap: break-word; }
+.burb--suya { align-self: flex-start; border-top-left-radius: 3px; }
+.burb--mia { align-self: flex-end; background: var(--yo); border-top-right-radius: 3px; }
+.burb time { position: absolute; right: 8px; bottom: 3px; font-size: 11px; color: #667; }
+.burb--mia time::after { content: ' ✓✓'; color: #4A90C2; letter-spacing: -2px; }
+.burb img { display: block; width: 210px; max-width: 100%; border-radius: 6px; margin-bottom: 4px; }
+.burb.entra { animation: entra 0.22s ease-out; }
+@keyframes entra { from { opacity: 0; transform: translateY(6px); } }
+.escribe { align-self: flex-start; display: inline-flex; gap: 4px; padding: 12px 14px; background: #fff; border-radius: 10px; border-top-left-radius: 3px; }
+.escribe i { width: 7px; height: 7px; border-radius: 50%; background: #9AA0A6; animation: salta 1.1s infinite ease-in-out; }
+.escribe i:nth-child(2) { animation-delay: 0.15s; } .escribe i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes salta { 0%, 60%, 100% { transform: none; opacity: 0.5; } 30% { transform: translateY(-4px); opacity: 1; } }
+
+.chat__atajo { flex: none; padding: 6px 10px 0; }
+.chat__atajo[hidden] { display: none; }
+.chat__atajo button { width: 100%; padding: 9px 10px; border: 1px solid var(--solar); border-radius: 8px; background: #FFFDF8; color: var(--solar); font: 600 14.5px var(--f-movil); cursor: pointer; }
+.chat__barra { flex: none; display: flex; align-items: center; gap: 6px; padding: 8px 8px 12px; }
+.chat__clip { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: #54656F; cursor: pointer; }
+.chat__clip input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.chat__clip:focus-within { outline: 2px solid var(--solar); }
+.chat__clip svg { width: 23px; height: 23px; }
+.chat__input { flex: 1; min-width: 0; padding: 11px 14px; border: 0; border-radius: 22px; background: #fff; font: 16px var(--f-movil); color: #111; }
+.chat__input:focus { outline: 2px solid var(--solar); outline-offset: 0; }
+.chat__enviar { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--solar); color: #fff; cursor: pointer; }
+.chat__enviar svg { width: 21px; height: 21px; }
+.chat__barra.ocupada .chat__enviar, .chat__barra.ocupada .chat__clip { opacity: 0.5; pointer-events: none; }
+
+/* ============ cierre ============ */
+.cierre { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 28px; max-width: 1180px; margin: 0 auto; padding: 64px 28px 72px; border-top: 1px solid var(--renglon); }
+.cierre img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
+.cierre h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.1; letter-spacing: -0.03em; font-weight: 650; margin: 0 0 12px; max-width: 20ch; }
+.cierre p { max-width: 34em; margin: 0 0 24px; font-size: 1.125rem; }
+.cierre .firma { margin: 18px 0 0; font-size: 1rem; color: var(--gris); }
+.boton { display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 8px; background: var(--tinta); color: #fff; font-weight: 600; text-decoration: none; }
+.boton:hover { background: #2C2A20; }
+.pie { display: flex; gap: 22px; max-width: 1180px; margin: 0 auto; padding: 22px 28px 40px; font-size: 0.9375rem; color: var(--gris); }
+
+/* ============ móvil de verdad ============ */
+@media (max-width: 960px) {
+  .demo { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 8px 18px 56px; }
+  .cab { padding: 14px 18px; }
+  h1 { font-size: clamp(2.05rem, 8.4vw, 2.6rem); margin: 4px 0 -8px; }
+  .entrada { font-size: 1.0625rem; margin-bottom: 0; }
+  .demo__texto { display: contents; }
+  .demo__texto > h1 { order: 1; } .entrada { order: 2; } .demo__movil { order: 3; } .hoja { order: 4; }
+  .demo__movil { position: static; }
+  .movil { width: 100%; height: 86svh; min-height: 540px; border-width: 8px; border-radius: 30px; }
+  .anuncio__placas { height: 64px; }
+  .movil__pie { width: auto; }
+  .hoja { padding: 20px 16px 10px; }
+  .hoja__filas > div { grid-template-columns: 9.5em minmax(0, 1fr); gap: 10px; }
+  .cierre { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 48px 18px 56px; }
+  .pie { padding: 18px; flex-wrap: wrap; }
+}
+@media (max-width: 420px) {
+  .hoja__filas > div { grid-template-columns: 8.2em minmax(0, 1fr); font-size: 0.97rem; padding: 9px 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .burb.entra, .escribe i { animation: none; }
+  .hoja__filas > div { transition: none; }
+  .chat__hilo { scroll-behavior: auto; }
+}
