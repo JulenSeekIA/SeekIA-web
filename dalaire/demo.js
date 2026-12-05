@@ -229,7 +229,7 @@
     });
     var c = bloque('Cumpleaños con regalo', 'Sale a las 10:00 del día de su cumpleaños. El regalo lo decide Irene; aquí va uno de ejemplo.');
     p.cumple.forEach(function (x) { caso(c, 'Sale ' + x.envio + ' · ' + x.nombre, x.texto, '', '', { nombre: x.nombre, texto: x.texto, contexto: x.contexto }); });
-    var rs = bloque('Reseña, de una en una', 'Dos horas después de la cita, primero un «qué tal». El enlace de Google solo va si contesta contenta; si cuenta algo malo, aviso a Irene y no se pide reseña. Como mucho 3 al día y separadas, de 10:00 a 21:00.');
+    var rs = bloque('Reseña, de una en una', 'Dos horas después de la cita, un gracias con el enlace de Google, a todas por igual, porque Google no permite pedírsela solo a las contentas. Si alguna contesta con algo malo, aviso a Irene. Como mucho 3 al día y separadas, de 10:00 a 21:00, para que no entren de golpe.');
     if (p.resenas.length) {
       var x = p.resenas[p.resenas.length - 1];
       var lista = p.resenas.map(function (y) { return y.nombre.split(' ')[0] + ', ' + y.envio + ' (' + y.estado + ')'; }).join(' · ');
