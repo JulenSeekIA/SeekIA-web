@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dalaire Clínica · asistente de WhatsApp de prueba</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F3EEE7">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="preconnect" href="https://paneln8n.seekialabs.com" crossorigin>
+<link rel="stylesheet" href="/dalaire/demo.css?v=1">
+</head>
+<body>
+
+<header class="cab">
+  <div>
+    <p class="cab__marca">Dalaire Clínica</p>
+    <h1>El asistente de WhatsApp, de prueba</h1>
+  </div>
+  <p class="cab__nota">Todo es de prueba: clientas y citas inventadas, en una agenda aparte. No se envía nada a nadie.</p>
+</header>
+
+<main class="demo">
+  <section class="lado-movil" aria-label="El WhatsApp de una clienta">
+    <p class="rotulo">El móvil de una clienta</p>
+    <div class="movil">
+      <div class="movil__cab">
+        <span class="avatar" aria-hidden="true">D</span>
+        <span class="movil__quien"><b>Dalaire Clínica</b><small id="estado">en línea</small></span>
+      </div>
+      <div class="hilo" id="hilo" role="log" aria-live="polite">
+        <div class="nota">Escribe como si fueras una clienta. Contesta el asistente de Dalaire, a cualquier hora.</div>
+      </div>
+      <div class="respuestas" id="respuestas" hidden></div>
+      <form class="barra" id="barra" autocomplete="off">
+        <input class="barra__texto" id="texto" maxlength="800" placeholder="Escribe un mensaje" aria-label="Mensaje">
+        <button class="barra__enviar" type="submit" aria-label="Enviar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+    </div>
+    <div class="ideas">
+      <p>Para probar, toca una frase o escribe la tuya</p>
+      <button type="button" data-idea>Tengo la piel apagada y con alguna mancha, qué me recomendáis?</button>
+      <button type="button" data-idea>Cuánto cuesta el Indiba corporal?</button>
+      <button type="button" data-idea>info aumento de gluteos precio</button>
+      <button type="button" data-idea>Quiero regalarle un tratamiento a mi madre por Navidad</button>
+      <button type="button" data-idea>Me hicieron un peeling el viernes y tengo la cara roja</button>
+      <button type="button" data-idea>Quería pedir cita con el ginecólogo</button>
+      <button type="button" class="ideas__reiniciar" id="reiniciar">Empezar otra conversación</button>
+    </div>
+  </section>
+
+  <section class="lado-panel" aria-label="Lo que ve la clínica">
+    <div class="panel__cab">
+      <p class="rotulo">Lo que ve la clínica</p>
+      <fieldset class="precios">
+        <legend>Precios por WhatsApp</legend>
+        <label><input type="radio" name="precios" value="no" checked> No, como ahora</label>
+        <label><input type="radio" name="precios" value="si"> Sí, orientativos <small>(de ejemplo)</small></label>
+      </fieldset>
+    </div>
+    <nav class="pestanas" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="agenda">Agenda</button>
+      <button role="tab" aria-selected="false" data-tab="auto">Mensajes automáticos</button>
+      <button role="tab" aria-selected="false" data-tab="avisos">Avisos a Irene <span id="n-avisos"></span></button>
+    </nav>
+
+    <div class="pestana" id="tab-agenda" role="tabpanel">
+      <p class="explica">Es un Google Calendar, el mismo tipo de agenda que usáis. Cada cabina en su columna. Indiba y Rollaction son una máquina cada una: el asistente nunca las da dos veces a la misma hora.</p>
+      <div class="dias" id="dias"></div>
+      <div class="rejilla" id="rejilla"><p class="cargando">Cargando la agenda…</p></div>
+    </div>
+
+    <div class="pestana" id="tab-auto" role="tabpanel" hidden>
+      <p class="explica">Salen solos, uno a uno, desde el mismo WhatsApp de la clínica. Aquí se ve qué saldría con la agenda de prueba de hoy. Toca «Contestar como…» para ver qué pasa cuando la clienta responde.</p>
+      <div id="auto"></div>
+    </div>
+
+    <div class="pestana" id="tab-avisos" role="tabpanel" hidden>
+      <p class="explica">Cuando hace falta una persona (una queja, una duda médica, una tarjeta regalo, ginecología), el asistente se lo dice a la clienta y a Irene le llega un aviso al móvil con el resumen. El chat se queda pendiente hasta que alguien lo atiende.</p>
+      <div id="avisos"><p class="vacio">Todavía no hay avisos. Prueba a escribir una queja o a pedir una tarjeta regalo.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">Preparado por Julen Jiménez, de SeekIA, para Dalaire Clínica. Diciembre de 2026.</footer>
+
+<script src="/dalaire/demo.js?v=1" defer></script>
+</body>
+</html>
