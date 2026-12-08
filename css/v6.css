@@ -77,7 +77,10 @@ h3 { font-size: var(--t-h3); line-height: 1.12; letter-spacing: -0.025em; }
 .rotulo > img { flex: none; width: auto; height: 12px; margin-top: calc(0.7em - 6.5px); }   /* canto lima o los tres cantos de las clientas (herramientas/cantos.py), en lugar del punto: elegido por Julen el 8 dic */
 .num { font-variant-numeric: tabular-nums lining-nums; }
 /* el subrayado de marca: un trazo lima debajo de las palabras clave (el lima no se usa como color de letra sobre papel) */
-.marca { white-space: nowrap; background: linear-gradient(transparent 62%, var(--lima) 62% 94%, transparent 94%); padding-inline: 0.06em; margin-inline: -0.06em; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* el titular destaca «y la cita puesta,» por posición, sola en su línea (8 dic: fuera el trazo lima, patrón de IA); en móvil cae así sola */
+.portada h1 .corte { display: none; }
+.portada h1 .junto { white-space: nowrap; }   /* «la cita puesta,» nunca se parte entre dos líneas */
+@media (min-width: 600px) and (max-width: 900px), (min-width: 1140px) { .portada h1 .corte { display: inline; } .portada h1 { max-width: none !important; } }   /* solo donde cabe en tres líneas; entre 901 y 1139 la columna es estrecha y se deja partir sola */
 
 .cab-seccion { display: grid; gap: 16px; margin-bottom: clamp(28px, 3.4vw, 44px); max-width: 880px; }
 .cab-seccion--pala { max-width: none; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px; }
