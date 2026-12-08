@@ -166,15 +166,6 @@ export function initAtencion() {
     return el;
   }
 
-  function chipCita(texto) {
-    const el = document.createElement('span');
-    el.className = 'cita-chip';
-    el.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-      escapar(`Cita puesta en la agenda · ${texto}`);
-    msgs.appendChild(el);
-    bajar();
-  }
-
   function espera(si) {
     esperando = si;
     window.clearTimeout(temporizador);
@@ -208,8 +199,7 @@ export function initAtencion() {
       if (hs.length) {
         citaEnTurno = true;
         const fecha = dia(turno) || diaOferta || diaContexto;
-        const donde = semana.confirmar(fecha, hs[0], 'cita');
-        chipCita(donde);
+        semana.confirmar(fecha, hs[0], 'cita');          // sin píldora «cita puesta» (8 dic): la cita cayendo en la agenda ya lo dice
         ponerEstado('cita', 'cita puesta');
         window.setTimeout(() => { if (!esperando) ponerEstado('linea', 'en línea'); }, 3200);
       }

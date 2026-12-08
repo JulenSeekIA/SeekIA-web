@@ -122,7 +122,7 @@ export function describir(fecha, min) {
  * Pinta una semana real (hoy + días de apertura, sin domingos) en `host`.
  * Devuelve { ofrecer, confirmar, limpiarOfertas }.
  */
-export function crearSemana(host, { dias = 6, desde = 9, hasta = 20, titulo = 'Agenda · Centro Aura' } = {}) {
+export function crearSemana(host, { dias = 6, desde = 9, hasta = 20, titulo = 'Agenda de Centro Aura' } = {}) {
   const ahora = new Date();
   const fechas = [];
   let d = inicioDia(ahora);
@@ -213,7 +213,7 @@ export function crearSemana(host, { dias = 6, desde = 9, hasta = 20, titulo = 'A
       this.limpiarOfertas();
       const i = columnaDe(fecha, min);
       if (i >= 0 && min >= desde * 60 && min < hasta * 60) {
-        bloque(i, min, 'semana__b--cita', `${fmtHora(min)} · ${etiqueta}`);
+        bloque(i, min, 'semana__b--cita', `${fmtHora(min)} ${etiqueta}`);
         mostrarColumna(i);
         return describir(fechas[i], min);
       }

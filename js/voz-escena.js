@@ -132,7 +132,7 @@ export function initVozEscena() {
 
   function cablear() {
     vapi.on('call-start', () => {
-      ponerEstado('activa', 'en llamada · habla con ella');
+      ponerEstado('activa', 'en llamada, habla con ella');
       arrancarReloj();
       if (!reducido && !raf) raf = requestAnimationFrame(pintarOnda);
     });
@@ -144,7 +144,7 @@ export function initVozEscena() {
     });
     vapi.on('error', (err) => {
       pararReloj();
-      ponerEstado('error', 'no se pudo conectar · revisa el permiso del micrófono');
+      ponerEstado('error', 'no se pudo conectar, revisa el permiso del micrófono');
       reposoOnda();
       avisoError();
       console.warn('VAPI', err);
@@ -174,7 +174,7 @@ export function initVozEscena() {
       if (!vapi) { vapi = await cargarSdk(); cablear(); }
       await vapi.start(VAPI_ASSISTANT_ID, { variableValues: { ...VARIABLES, now: new Date().toISOString() } });
     } catch (err) {
-      ponerEstado('error', 'no se pudo conectar · revisa el permiso del micrófono');
+      ponerEstado('error', 'no se pudo conectar, revisa el permiso del micrófono');
       avisoError();
       console.warn('No se pudo iniciar la llamada', err);
     }

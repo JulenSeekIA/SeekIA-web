@@ -203,7 +203,7 @@ function escena(caja, cfg) {
       if (m !== manana) {
         manana = m; ventana.classList.toggle('es-manana', m);
         hora.textContent = m ? '09:00' : '23:07';
-        dia.textContent = m ? 'martes · abres el centro' : 'lunes · centro cerrado';
+        dia.textContent = m ? 'martes, al abrir el centro' : 'lunes, con el centro cerrado';
       }
       cactus.pon(suave(tramo(0.16, 0.92, v)));
     };
@@ -297,7 +297,7 @@ function escena(caja, cfg) {
         globo(`Hola, ¿tenéis hueco ${cuando} por la tarde para una limpieza facial?`, 'yo');
         globo(`Sí. ${cuando.charAt(0).toUpperCase() + cuando.slice(1)} tengo a las 16:30 o a las 18:00. ¿Cuál te va mejor?`, 'bot');
         globo('A las 18:00', 'yo'); globo(`Hecho. Te espero ${cuando} a las 18:00.`, 'bot');
-        bloque(1080, 'semana__b--cita', '18:00 · cita'); ejemplo = 'hecho'; return;
+        bloque(1080, 'semana__b--cita', '18:00 cita'); ejemplo = 'hecho'; return;
       }
       espera(500, () => globo(`Hola, ¿tenéis hueco ${cuando} por la tarde para una limpieza facial?`, 'yo'));
       espera(1300, () => escribe(true));
@@ -307,10 +307,7 @@ function escena(caja, cfg) {
       espera(6500, () => {
         escribe(false); globo(`Hecho. Te espero ${cuando} a las 18:00.`, 'bot');
         agenda.querySelectorAll('.semana__b--ofrecido.es-ejemplo').forEach((el) => el.remove());
-        bloque(1080, 'semana__b--cita', '18:00 · cita');
-        const chip = document.createElement('span'); chip.className = 'cita-chip es-ejemplo';
-        chip.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-        chip.append(`Cita puesta en la agenda · ${cuando} a las 18:00`); msgs.appendChild(chip); msgs.scrollTop = msgs.scrollHeight;
+        bloque(1080, 'semana__b--cita', '18:00 cita');   // sin píldora «cita puesta» (8 dic): la cita cayendo en la agenda ya lo dice
         ejemplo = 'hecho';
       });
     };
