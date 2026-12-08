@@ -73,8 +73,8 @@ h1 { font-size: var(--t-h1); line-height: 0.98; letter-spacing: -0.035em; }
 h2 { font-size: var(--t-h2); }
 h3 { font-size: var(--t-h3); line-height: 1.12; letter-spacing: -0.025em; }
 .entrada { font-size: var(--t-grande); line-height: 1.45; color: var(--tinta-2); max-width: 44ch; text-wrap: pretty; }
-.rotulo { display: inline-flex; align-items: center; gap: 9px; font-size: var(--t-nota); font-weight: 600; letter-spacing: 0.01em; color: var(--tinta-2); }
-.rotulo::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--lima); box-shadow: 0 0 0 1px var(--lima-hondo) inset; }
+.rotulo { display: inline-flex; align-items: flex-start; gap: 10px; font-size: var(--t-nota); font-weight: 600; letter-spacing: 0.01em; line-height: 1.4; color: var(--tinta-2); }
+.rotulo > img { flex: none; width: auto; height: 12px; margin-top: calc(0.7em - 6.5px); }   /* canto lima o los tres cantos de las clientas (herramientas/cantos.py), en lugar del punto: elegido por Julen el 8 dic */
 .num { font-variant-numeric: tabular-nums lining-nums; }
 /* el subrayado de marca: un trazo lima debajo de las palabras clave (el lima no se usa como color de letra sobre papel) */
 .marca { white-space: nowrap; background: linear-gradient(transparent 62%, var(--lima) 62% 94%, transparent 94%); padding-inline: 0.06em; margin-inline: -0.06em; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
@@ -112,7 +112,7 @@ h3 { font-size: var(--t-h3); line-height: 1.12; letter-spacing: -0.025em; }
 .enlace { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; text-decoration: none; border-bottom: 0; }
 .enlace span { border-bottom: 1.5px solid currentColor; padding-bottom: 2px; }
 .enlace svg { width: 18px; height: 18px; transition: transform 0.3s var(--sale); }
-@media (hover: hover) { .enlace:hover svg { transform: translateY(3px); } }
+@media (hover: hover) { .enlace:hover svg { transform: translateY(3px); } .enlace--lado:hover svg { transform: translateX(3px); } }
 
 /* ============ CABECERA ============ */
 .cab { position: fixed; z-index: 60; inset: 0 0 auto; height: var(--cab); background: var(--papel); border-bottom: 1px solid transparent; transition: border-color 0.3s; }
@@ -123,7 +123,11 @@ h3 { font-size: var(--t-h3); line-height: 1.12; letter-spacing: -0.025em; }
 .cab__nav { display: flex; align-items: center; gap: 4px; }
 .cab__nav a:not(.boton) { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 1rem; color: var(--tinta-2); transition: background-color 0.2s, color 0.2s; }
 @media (hover: hover) { .cab__nav a:not(.boton):hover { background: var(--papel-2); color: var(--tinta); } }
-.cab__nav .boton { margin-left: 10px; }
+.cab__nav .boton { margin-left: 10px; transition: opacity 0.28s ease, transform 0.28s ease, visibility 0s linear 0s; }
+/* un solo WhatsApp a la vista: el de la cabecera se aparta mientras otro esté en pantalla (v6.js) y el menú ocupa su sitio */
+.cab__nav .boton.cta-oculto { opacity: 0; transform: translateY(-8px); visibility: hidden; pointer-events: none; transition: opacity 0.28s ease, transform 0.28s ease, visibility 0s linear 0.28s; }
+.cab__nav a:not(.boton) { transition: transform 0.35s ease; }
+.cab__nav.sin-cta a:not(.boton) { transform: translateX(var(--hueco, 0px)); }
 @media (max-width: 760px) { .cab__nav a:not(.boton) { display: none; } .cab__nav .boton { margin-left: 0; } }
 @media (max-width: 760px) { .cab .wrap { gap: 12px; } .cab .boton--chico { padding: 0 15px 0 13px; font-size: 0.9375rem; gap: 7px; } }
 @media (max-width: 372px) { .cab .solo-ancho { display: none; } }
@@ -245,8 +249,7 @@ html.con-mov .charla .paso.es-visto { opacity: 1; transform: none; }
 .caso__datos li { display: grid; gap: 2px; }
 .caso__datos b { font: 600 1.75rem/1 var(--f-titular); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
 .caso__datos span { font-size: var(--t-nota); color: var(--tinta-2); line-height: 1.3; }
-.casos__pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; margin-top: 28px; padding: clamp(22px, 2.6vw, 34px); border-radius: var(--r-xl); background: var(--papel-2); }
-.casos__pie p { font: 600 var(--t-h3)/1.15 var(--f-titular); letter-spacing: -0.03em; }
+.casos__pie { margin-top: 28px; }
 /* las cuatro franjas de cada tarjeta (marca, cifra, frase, datos) comparten filas con las tarjetas vecinas: todo queda a la par */
 @supports (grid-template-rows: subgrid) {
   .caso { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 22px; }
@@ -315,15 +318,20 @@ html.con-mov .charla .paso.es-visto { opacity: 1; transform: none; }
 .semana__b--cita { background: var(--lima); color: var(--tinta); box-shadow: 0 0 0 1px var(--lima-hondo) inset; animation: cae 0.85s var(--sale) both; }
 .semana__b--sale { animation: none; opacity: 0; transition: opacity 0.3s; }
 .semana__fuera { margin-top: 10px; font-weight: 600; color: var(--lima-hondo); }
-.demo__pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; margin-top: clamp(18px, 2.4vw, 30px); }
-.demo__pie p { font: 600 var(--t-h3)/1.15 var(--f-titular); letter-spacing: -0.03em; }
+.demo__pie { margin-top: clamp(18px, 2.4vw, 30px); }
+/* nota firmada (casos y demo): la pregunta y un enlace de texto, con la cara de Julen; el botón negro queda para cabecera, portada y cierre */
+.nota-julen { display: flex; align-items: center; gap: 18px; padding-top: 24px; border-top: 1px solid var(--linea); }
+.nota-julen__cara { flex: none; width: 54px; height: 54px; border-radius: 50%; }
+.nota-julen > div { display: grid; gap: 4px; justify-items: start; }
+.nota-julen p { font: 600 clamp(1.2rem, 1rem + 0.7vw, 1.55rem)/1.2 var(--f-titular); letter-spacing: -0.02em; }
+.nota-julen .enlace { min-height: 36px; }
 @media (max-width: 900px) {
   .demo { padding: 14px; border-radius: var(--r-l); margin-inline: calc(var(--margen) * -0.5); }
   .demo__rejilla { grid-template-columns: 1fr; }
   .movil { height: min(540px, 74svh); }
   .semana { height: 330px; }
   .semana__dias { grid-auto-columns: calc(100% / 3); }
-  .demo__pie { padding: 6px 6px 10px; }
+  .demo__pie { padding: 22px 6px 6px; }
 }
 @keyframes entra-globo { from { opacity: 0; transform: translateY(10px) scale(0.97); } }
 @keyframes punto { 0%, 60%, 100% { opacity: 0.3; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }

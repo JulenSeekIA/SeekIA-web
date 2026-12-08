@@ -15,6 +15,21 @@ const fijo = new URLSearchParams(location.search).get('p');          // ?p=0.6 c
   if (cab && tope) new IntersectionObserver((e) => cab.classList.toggle('is-bajada', !e[0].isIntersecting)).observe(tope);
 }
 
+/* ---------- un solo WhatsApp a la vista (8 dic): el botón de la cabecera se aparta mientras haya otro enlace de WhatsApp en pantalla ---------- */
+{
+  const boton = document.querySelector('.cab__nav .boton'), nav = boton && boton.parentElement;
+  if (boton) {
+    const vistos = new Set();
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => (e.isIntersecting ? vistos.add(e.target) : vistos.delete(e.target)));
+      const oculto = vistos.size > 0;
+      if (oculto) nav.style.setProperty('--hueco', boton.offsetWidth + 10 + 'px');   // el menú se corre a la derecha y no deja hueco
+      boton.classList.toggle('cta-oculto', oculto); nav.classList.toggle('sin-cta', oculto);
+    }, { rootMargin: '-68px 0px 0px 0px' });                                          // lo que queda debajo de la cabecera no cuenta
+    document.querySelectorAll('main a[href*="wa.me"]').forEach((a) => io.observe(a));
+  }
+}
+
 /* ---------- entradas (una vez) y pausa de lo que queda fuera de pantalla ---------- */
 {
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('es-visto'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });

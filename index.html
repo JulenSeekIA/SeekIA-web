@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/favicon-180.png">
 <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/v6.css?v=18">
+<link rel="stylesheet" href="css/v6.css?v=19">
 <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('con-mov'); setTimeout(function () { if (!window.__v6) document.documentElement.classList.remove('con-mov'); }, 4000); }</script>
 </head>
 <body>
@@ -52,7 +52,7 @@
   <section class="portada">
     <div class="wrap portada__rejilla">
       <div>
-        <p class="rotulo">Para centros de estética y clínicas</p>
+        <p class="rotulo"><img src="assets/v6/rotulo-canto.svg" alt="" width="12" height="12">Para centros de estética y clínicas</p>
         <h1>Tu WhatsApp contestado y <span class="marca">la cita puesta</span>, aunque estés en cabina.</h1>
         <p class="entrada">Soy Julen. Monto asistentes de IA que atienden el WhatsApp de tu centro mientras tú trabajas.</p>
         <div class="portada__accion">
@@ -66,7 +66,7 @@
       </div>
 
       <div>
-        <p class="rotulo prueba__titulo">Ya contesta en tres centros</p>
+        <p class="rotulo prueba__titulo"><img src="assets/v6/rotulo-clientas.svg" alt="" width="30" height="12">Ya contesta en tres centros</p>
         <ul class="prueba">
           <li><b class="num">60</b><span>citas puestas en 5 semanas</span><small>Clínica Aeternum · Sevilla</small><img src="assets/v6/pala-aeternum-mini.webp" alt="" width="753" height="657" decoding="async"></li>
           <li><b class="num">95</b><span>conversaciones en 6 semanas</span><small>DO Belleza &amp; Bienestar · Donostia</small><img src="assets/v6/pala-do-mini.webp" alt="" width="686" height="610" decoding="async"></li>
@@ -157,12 +157,12 @@
         </article>
       </div>
 
-      <div class="casos__pie" data-entra>
-        <p>¿Quieres ver cómo quedaría en tu centro?</p>
-        <a class="boton" href="https://wa.me/34621071382?text=Hola%20Julen%2C%20quiero%20ver%20c%C3%B3mo%20funcionar%C3%ADa%20en%20mi%20centro" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.5a8 8 0 01-11.8 7L4 20l1.5-4.1A8 8 0 1120 11.5z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9.2 8.6c.2 2.6 2.7 5.2 5.3 5.4l1-1.1c.2-.2.2-.5 0-.7l-1.2-.9a.6.6 0 00-.7 0l-.5.4a3.6 3.6 0 01-1.6-1.6l.4-.5c.2-.2.2-.5 0-.7l-.9-1.2a.5.5 0 00-.7-.1l-1.1.9c-.1.1-.1.2-.1.1z" fill="currentColor"/></svg>
-          Escríbeme por WhatsApp
-        </a>
+      <div class="casos__pie nota-julen" data-entra>   <!-- nota firmada, no botón: el botón negro solo va en cabecera, portada y cierre -->
+        <img class="nota-julen__cara" src="assets/v6/julen-mini.webp" alt="" width="54" height="54" loading="lazy" decoding="async">
+        <div>
+          <p>¿Quieres ver cómo quedaría en tu centro?</p>
+          <a class="enlace enlace--lado" href="https://wa.me/34621071382?text=Hola%20Julen%2C%20quiero%20ver%20c%C3%B3mo%20funcionar%C3%ADa%20en%20mi%20centro" rel="noopener"><span>Escríbeme por WhatsApp</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
       </div>
     </div>
   </section>
@@ -207,12 +207,12 @@
           </div>
           <div class="semana" id="atencion-agenda" role="region" aria-label="Agenda de prueba de Centro Aura"></div>
         </div>
-        <div class="demo__pie">
-          <p>¿Lo quieres así en tu WhatsApp?</p>
-          <a class="boton" href="https://wa.me/34621071382?text=Hola%20Julen%2C%20quiero%20ver%20c%C3%B3mo%20funcionar%C3%ADa%20en%20mi%20centro" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.5a8 8 0 01-11.8 7L4 20l1.5-4.1A8 8 0 1120 11.5z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9.2 8.6c.2 2.6 2.7 5.2 5.3 5.4l1-1.1c.2-.2.2-.5 0-.7l-1.2-.9a.6.6 0 00-.7 0l-.5.4a3.6 3.6 0 01-1.6-1.6l.4-.5c.2-.2.2-.5 0-.7l-.9-1.2a.5.5 0 00-.7-.1l-1.1.9c-.1.1-.1.2-.1.1z" fill="currentColor"/></svg>
-            Escríbeme por WhatsApp
-          </a>
+        <div class="demo__pie nota-julen">   <!-- nota firmada, no botón: el botón negro solo va en cabecera, portada y cierre -->
+          <img class="nota-julen__cara" src="assets/v6/julen-mini.webp" alt="" width="54" height="54" loading="lazy" decoding="async">
+          <div>
+            <p>¿Lo quieres así en tu WhatsApp?</p>
+            <a class="enlace enlace--lado" href="https://wa.me/34621071382?text=Hola%20Julen%2C%20quiero%20ver%20c%C3%B3mo%20funcionar%C3%ADa%20en%20mi%20centro" rel="noopener"><span>Escríbeme por WhatsApp</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
         </div>
       </div>
     </div>
@@ -398,6 +398,6 @@
   </div>
 </footer>
 
-<script type="module" src="js/v6.js?v=9"></script>
+<script type="module" src="js/v6.js?v=10"></script>
 </body>
 </html>
