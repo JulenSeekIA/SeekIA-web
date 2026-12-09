@@ -36,6 +36,16 @@
       "permanent": false
     },
     {
+      "source": "/prueba/:d",
+      "destination": "/instaladoras?d=:d",
+      "permanent": false
+    },
+    {
+      "source": "/prueba/:d/",
+      "destination": "/instaladoras?d=:d",
+      "permanent": false
+    },
+    {
       "source": "/dental.html",
       "destination": "/",
       "permanent": false
