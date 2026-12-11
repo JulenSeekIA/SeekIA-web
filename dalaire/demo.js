@@ -207,6 +207,7 @@
     var c = el('div', 'caso');
     if (cuando) c.appendChild(el('p', 'caso__cuando', cuando));
     var b = burbuja('auto', txt, 'Dalaire Clínica', c);
+    var tm = b.querySelector('time'); if (tm) tm.remove();
     if (accion && accion.botones) b.appendChild(el('span', 'etq', '[ ' + accion.botones.join(' ]   [ ') + ' ]'));
     if (notaTxt) c.appendChild(el('p', 'caso__nota', notaTxt));
     if (pie || accion) {
@@ -219,32 +220,80 @@
   }
   function pintarAuto() {
     var p = S.panel; $('#auto').innerHTML = '';
-    var r = bloque('Recordatorio y confirmación', 'Sale solo el día antes a las 11:00, aunque sea festivo o lunes y la clínica esté cerrada, con dos botones. La cita se marca confirmada en la agenda. A quien no conteste, se le avisa otra vez por la tarde y a Irene le llega la lista.');
+    var n1 = function (s) { return String(s).split(' ')[0]; };
+    var sale = function (e) { return (/^hoy/.test(e) ? 'Sale ' : 'Sale el ') + e; };
+    var min1 = function (s) { return s.charAt(0).toLowerCase() + s.slice(1); };
+    var yLista = function (a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1]; };
+    var todas = [];
+    p.dias.forEach(function (d) { d.citas.forEach(function (c) { todas.push({ d: d, c: c }); }); });
+    var g = el('p', 'auto__gusto', 'Todo lo que ves aquí se personaliza a vuestro gusto: los textos, las horas, los regalos y qué mensajes queréis encender. Estos son de ejemplo.');
+    $('#auto').appendChild(g);
+
+    var r = bloque('Recordatorio y confirmación', 'Sale solo el día antes, también si ese día la clínica está cerrada. Con un toque confirma o pide cambiarla, y la cita queda marcada en la agenda.');
     p.recordatorios.slice(0, 2).forEach(function (d) {
       var m = d.mensajes.find(function (x) { return !x.confirmada; }) || d.mensajes[0];
       if (!m) return;
-      var otros = d.mensajes.filter(function (x) { return x !== m; }).map(function (x) { return x.nombre.split(' ')[0] + ' ' + x.hora; });
-      caso(r, 'Sale el ' + d.envio + ' · ' + d.mensajes.length + (d.mensajes.length === 1 ? ' cita' : ' citas') + ' del ' + d.dia, m.texto, d.nota,
-        otros.length ? 'También a ' + otros.join(', ') : '', { nombre: m.nombre, texto: m.texto, adoptadas: [m.id], botones: m.botones });
+      caso(r, sale(d.envio) + ' · ' + m.nombre + ', cita del ' + d.dia, m.texto, '', '', { nombre: m.nombre, texto: m.texto, adoptadas: [m.id], botones: m.botones });
     });
-    var c = bloque('Cumpleaños con regalo', 'Sale a las 10:00 del día de su cumpleaños. El regalo lo decide Irene; aquí va uno de ejemplo.');
-    p.cumple.forEach(function (x) { caso(c, 'Sale ' + x.envio + ' · ' + x.nombre, x.texto, '', '', { nombre: x.nombre, texto: x.texto, contexto: x.contexto }); });
-    var rs = bloque('Reseña, de una en una', 'Dos horas después de la cita, un gracias con el enlace de Google, a todas por igual, porque Google no permite pedírsela solo a las contentas. Si alguna contesta con algo malo, aviso a Irene. Como mucho 3 al día y separadas, de 10:00 a 21:00, para que no entren de golpe.');
+
+    var pa = bloque('Pautas después del tratamiento', 'Al terminar la cita, los cuidados por escrito para que no se le olviden. Cada tratamiento lleva las pautas de vuestras doctoras.');
+    var tp = todas.filter(function (x) { return /hialur|vitamina/i.test(x.c.trat); })[0];
+    var npc = tp ? tp.c.nombre : 'Elena Sanz', np = n1(npc);
+    var txp = 'Hola ' + np + '. Te dejamos por escrito los cuidados de hoy después de tu tratamiento con ácido hialurónico y vitaminas. Las primeras 24 horas, sin maquillaje, sin sol y sin deporte intenso. Los próximos días, protector solar e hidratación cada mañana. Es normal que hoy notes la piel un poco roja. Cualquier duda, nos escribes por aquí.';
+    caso(pa, 'Sale al terminar la cita · ' + npc, txp, '', '', { nombre: npc, texto: txp, contexto: 'Clienta: ' + npc + '. Hoy se ha hecho el tratamiento con ácido hialurónico y vitaminas. La clínica le ha mandado por escrito los cuidados de después.' });
+
+    var qt = bloque('Qué tal al día siguiente', 'Al día siguiente del tratamiento, un mensaje para saber cómo está. Si cuenta algo que no va bien, a Irene le llega un aviso al momento.');
+    var pasadas = todas.filter(function (x) { return x.d.pasado && !/valoraci/i.test(x.c.trat); });
+    var tq = pasadas[pasadas.length - 1];
+    var nq = tq ? tq.c.nombre : 'Lucía Martín', trq = tq ? tq.c.trat : 'Indiba facial';
+    var txq = 'Hola ' + n1(nq) + '. Qué tal te encuentras después de tu sesión de ayer de ' + min1(trq) + '? Si notas cualquier cosa, escríbenos por aquí y te ayudamos.';
+    caso(qt, 'Sale el día después de la cita · ' + nq, txq, '', '', { nombre: nq, texto: txq, contexto: 'Clienta: ' + nq + '. Ayer vino a ' + trq + '. La clínica le ha escrito para preguntarle qué tal está.' });
+
+    var rs = bloque('Reseña en Google', 'Después de la cita, un gracias con el enlace a vuestra ficha de Google. Si no la deja, se le recuerda una vez más a los pocos días. Salen poco a poco, nunca todas de golpe.');
     if (p.resenas.length) {
       var x = p.resenas[p.resenas.length - 1];
-      var lista = p.resenas.map(function (y) { return y.nombre.split(' ')[0] + ', ' + y.envio + ' (' + y.estado + ')'; }).join(' · ');
-      caso(rs, 'Sale ' + x.envio + ' · ' + x.nombre + ', vino el ' + x.visita, x.texto, 'Si contesta contenta: «' + x.siBien + '»', 'Cola: ' + lista, { nombre: x.nombre, texto: x.texto, contexto: x.contexto });
+      caso(rs, sale(x.envio) + ' · ' + x.nombre + ', vino el ' + x.visita, x.texto, '', '', { nombre: x.nombre, texto: x.texto, contexto: x.contexto });
     } else rs.appendChild(el('p', 'vacio', 'No hay visitas de los últimos días en la agenda de prueba.'));
-    var pr = bloque('Programas de 4 sesiones', 'Si pasan 10 días sin próxima cita, le escribe para seguir. Al mes de terminar, le propone el mantenimiento.');
-    p.programas.forEach(function (x) { caso(pr, x.nombre + ' · ' + x.estado, x.texto, '', x.regla, { nombre: x.nombre, texto: x.texto, contexto: x.contexto }); });
-    var dm = bloque('Clientas que no vuelven', 'A los 4 meses sin venir y sin cita. Solo estética: medicina estética no hace promociones. Con la opción de darse de baja y como mucho 10 a la semana.');
-    p.dormidas.forEach(function (x) { caso(dm, x.nombre + ' · ' + x.estado, x.texto, '', '', { nombre: x.nombre, texto: x.texto, contexto: x.contexto }); });
+
+    var pr = bloque('Programas de 4 sesiones', 'Si pasan unos días sin reservar la siguiente sesión, le escribe para seguir. Al terminar, le propone el mantenimiento.');
+    p.programas.forEach(function (x) { caso(pr, x.nombre + ' · ' + x.estado, x.texto, '', '', { nombre: x.nombre, texto: x.texto, contexto: x.contexto }); });
+
+    var c = bloque('Cumpleaños con regalo', 'El día de su cumpleaños, una felicitación con el regalo que elijáis.');
+    p.cumple.forEach(function (x) { caso(c, sale(x.envio) + ' · ' + x.nombre, x.texto, '', '', { nombre: x.nombre, texto: x.texto, contexto: x.contexto }); });
+
+    var dm = bloque('Clientas que hace tiempo que no vienen', 'Cuando una clienta lleva meses sin venir, un mensaje cercano para que vuelva.');
+    p.dormidas.forEach(function (x) {
+      var t = String(x.texto).replace(/\s*Si prefieres no recibir[^.]*\./, '');
+      caso(dm, x.nombre + ' · ' + x.estado, t, '', '', { nombre: x.nombre, texto: t, contexto: x.contexto });
+    });
+
     var rz = bloque('Resumen de la mañana para Irene', 'Cada mañana a las 9:00, a su móvil. Sin abrir la agenda sabe cómo va el día.');
     var q = p.resumen;
-    var t = 'Buenos días, Irene. El ' + q.dia + ' tenéis ' + q.total + (q.total === 1 ? ' cita' : ' citas') +
-      (!q.total ? '.' : q.sinConfirmar.length ? ', ' + q.confirmadas + ' confirmadas. Sin confirmar ' + q.sinConfirmar.join(', ') + '.' : ', todas confirmadas.') +
-      ' El asistente ha apuntado ' + q.delAsistente + (q.delAsistente === 1 ? ' cita nueva' : ' citas nuevas') + ' que están por venir.';
-    caso(rz, 'Sale ' + q.envio, t, '', '', null);
+    var sc = q.sinConfirmar.map(function (s) { var m = /^(.*) \((\d+:\d+)\)$/.exec(s); return m ? n1(m[1]) + ' a las ' + m[2] : s; });
+    var t;
+    if (!q.total) t = 'Buenos días, Irene. Hoy no hay citas en la agenda.';
+    else {
+      t = 'Buenos días, Irene. Hoy tenéis ' + q.total + (q.total === 1 ? ' cita' : ' citas');
+      if (!sc.length) t += (q.total === 1 ? ' y ya está confirmada.' : ' y están todas confirmadas.');
+      else {
+        t += q.confirmadas ? ', ' + q.confirmadas + (q.confirmadas === 1 ? ' ya confirmada.' : ' ya confirmadas.') : '.';
+        t += ' Falta por confirmar ' + (sc.length > 6 ? sc.slice(0, 5).join(', ') + ' y ' + (sc.length - 5) + ' más.' : yLista(sc) + '.');
+      }
+    }
+    if (q.delAsistente === 1) t += ' Una de las próximas citas la ha cogido el asistente por WhatsApp.';
+    else if (q.delAsistente > 1) t += ' ' + q.delAsistente + ' de las próximas citas las ha cogido el asistente por WhatsApp.';
+    t += ' Buen día.';
+    caso(rz, sale(q.envio), t, '', '', null);
+
+    var dr = bloque('Resumen para cada doctora', 'La víspera, a cada doctora le llegan sus pacientes del día siguiente. Irene ya no tiene que mandárselo a mano.');
+    var nMed = function (d) { return d.citas.filter(function (c2) { return c2.sala === 'med'; }).length; };
+    var fut = p.dias.filter(function (d) { return !d.pasado && !d.hoy && nMed(d); });
+    var dMed = fut.find(function (d) { return nMed(d) > 1; }) || fut[0];
+    var meds = dMed ? dMed.citas.filter(function (c2) { return c2.sala === 'med'; }) : [];
+    var td = meds.length
+      ? 'Hola, doctora. Mañana, ' + dMed.largo + ', tienes ' + meds.length + (meds.length === 1 ? ' paciente' : ' pacientes') + ' en Dalaire. ' + yLista(meds.map(function (c2) { return c2.ini + ' ' + c2.nombre + ', ' + min1(c2.trat); })) + '. Que vaya muy bien.'
+      : 'Hola, doctora. Mañana tienes 2 pacientes en Dalaire. 16:30 Paula Ortega, valoración de medicina estética y 17:00 Laura Díaz, valoración de medicina estética. Que vaya muy bien.';
+    caso(dr, 'Sale la víspera a las 20:00' + (dMed ? ' · pacientes del ' + dMed.largo : ''), td, '', '', null);
   }
   var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
   function contestarComo(a) {

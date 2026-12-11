@@ -94,7 +94,8 @@ button { cursor: pointer; }
 
 /* Automáticos y avisos */
 .auto { border-top: 1px solid var(--linea); padding: 16px 0 6px; display: grid; grid-template-columns: 230px 1fr; gap: 18px; }
-.auto:first-child { border-top: 0; padding-top: 4px; }
+.auto:first-child, .auto__gusto + .auto { border-top: 0; padding-top: 4px; }
+.auto__gusto { margin: 0 0 14px; padding: 10px 14px; background: var(--hoja); border: 1px solid var(--linea); border-left: 4px solid var(--marca); border-radius: 8px; font-size: 14px; color: var(--tinta); max-width: 760px; }
 .auto h3 { margin: 0 0 4px; font: 500 18px/1.2 var(--serif); }
 .auto__regla { margin: 0; font-size: 13px; color: var(--suave); }
 .auto__casos { display: flex; flex-direction: column; gap: 10px; }
