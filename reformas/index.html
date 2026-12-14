@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vídeo para empresas de reformas: el asistente que contesta a los contactos de vuestros anuncios | SeekIA</title>
+<meta name="description" content="Un minuto de vídeo con una empresa de reformas de ejemplo: el asistente contesta por WhatsApp al momento, pide fotos, metros y plazo, y solo agenda la visita si encaja.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SeekIA">
+<meta property="og:title" content="Los contactos de vuestros anuncios, contestados en el mismo minuto">
+<meta property="og:description" content="El asistente pregunta qué quiere reformar, pide fotos, metros y plazo, y si encaja deja la visita en vuestra agenda.">
+<meta property="og:image" content="https://seekialabs.com/reformas/video-poster.jpg">
+<meta name="theme-color" content="#F5F3ED">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/favicon-180.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/reformas/reformas.css?v=1">
+</head>
+<body>
+
+<header class="cab">
+  <a href="/" class="logo"><img src="/assets/logo-cactus.png" alt="" width="142" height="200">SeekIA</a>
+  <a class="cab__julen" href="https://wa.me/34621071382?text=Hola%20Julen%2C%20he%20visto%20el%20v%C3%ADdeo%20de%20reformas" rel="noopener">Escribir a Julen</a>
+</header>
+
+<main class="pieza">
+  <h1>Los contactos de vuestros anuncios, contestados en el mismo minuto</h1>
+  <p class="entrada">Ejemplo Reformas es una empresa inventada. Alguien deja sus datos en su anuncio a las diez de la noche y el asistente le contesta por WhatsApp al momento, le pide fotos, metros y plazo, y solo le ofrece visita si encaja.</p>
+
+  <figure class="video">
+    <video controls playsinline preload="none" poster="/reformas/video-poster.jpg" width="1920" height="1080">
+      <source src="/reformas/demo-reformas.mp4?v=1" type="video/mp4">
+    </video>
+    <figcaption>Menos de un minuto, con dos contactos de ejemplo. Voz generada con IA (ElevenLabs).</figcaption>
+  </figure>
+</main>
+
+<section class="cierre">
+  <img src="/assets/v6/julen-mini.webp" alt="Julen Jiménez" width="96" height="96">
+  <div>
+    <h2>Con vuestros servicios, vuestra zona y vuestra agenda</h2>
+    <p>Os lo monto para vuestra empresa y lo probáis desde vuestro móvil antes de decidir nada. Si os encaja, contestad al correo o escribidme.</p>
+    <a class="boton" href="https://wa.me/34621071382?text=Hola%20Julen%2C%20he%20visto%20el%20v%C3%ADdeo%20de%20reformas" rel="noopener">Escribir a Julen por WhatsApp</a>
+    <p class="firma">Julen Jiménez, de SeekIA. Donostia.</p>
+  </div>
+</section>
+
+<footer class="pie"><a href="/">seekialabs.com</a><a href="/privacidad.html">Privacidad</a><a href="/aviso-legal.html">Aviso legal</a></footer>
+
+<script>
+// Aviso a Julen por Telegram (flujo de n8n 0SZftMRpdRsaTEhP) solo si el enlace lleva ?d=empresa:
+// al abrir la página, al darle al play y al llegar al final. Una vez por sesión. d=prueba-* no avisa.
+(function () {
+  var d = (new URLSearchParams(location.search).get('d') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
+  if (!d) return;
+  var URL_AVISO = 'https://paneln8n.seekialabs.com/webhook/aviso-reformas';
+  function avisar(e) {
+    var k = 'aviso-reformas-' + d + '-' + e;
+    try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (_) {}
+    var u = URL_AVISO + '?d=' + encodeURIComponent(d) + '&e=' + e;
+    try { if (navigator.sendBeacon && navigator.sendBeacon(u)) return; } catch (_) {}
+    try { fetch(u, { method: 'POST', mode: 'no-cors', keepalive: true }).catch(function () {}); } catch (_) {}
+  }
+  avisar('abre');
+  var v = document.querySelector('video');
+  if (v) {
+    v.addEventListener('play', function () { avisar('play'); });
+    v.addEventListener('ended', function () { avisar('fin'); });
+  }
+})();
+</script>
+</body>
+</html>
