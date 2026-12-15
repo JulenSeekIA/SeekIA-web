@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sinergy Esthetic · asistente de WhatsApp de prueba</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F7EEE8">
+<link rel="icon" type="image/png" href="/sinergy/logo.png">
+<link rel="preconnect" href="https://paneln8n.seekialabs.com" crossorigin>
+<link rel="stylesheet" href="/sinergy/demo.css?v=1">
+</head>
+<body>
+
+<header class="cab">
+  <div class="cab__titulo">
+    <img class="cab__logo" src="/sinergy/logo.png" alt="" width="52" height="52">
+    <div>
+      <p class="cab__marca">Sinergy Esthetic</p>
+      <h1>Vuestro asistente de WhatsApp, de prueba</h1>
+    </div>
+  </div>
+  <p class="cab__nota">Con vuestros tratamientos y la tarifa de SaDPe. La agenda y las clientas son de ejemplo. La conexión con vuestra agenda de SaDPe la monto ahora que ya tenemos el permiso. No se envía nada a nadie.</p>
+</header>
+
+<main class="demo">
+  <section class="lado-movil" aria-label="El WhatsApp de una clienta">
+    <p class="rotulo">El móvil de una clienta</p>
+    <div class="movil">
+      <div class="movil__cab">
+        <span class="avatar" aria-hidden="true"><img src="/sinergy/logo.png" alt="" width="30" height="30"></span>
+        <span class="movil__quien"><b>Sinergy Esthetic</b><small id="estado">en línea</small></span>
+      </div>
+      <div class="hilo" id="hilo" role="log" aria-live="polite">
+        <div class="nota">Escribe como lo haría cualquier clienta, con prisa y sin explicarte mucho. Contesta el asistente de Sinergy, a cualquier hora.</div>
+      </div>
+      <form class="barra" id="barra" autocomplete="off">
+        <input class="barra__texto" id="texto" maxlength="800" placeholder="Escribe un mensaje" aria-label="Mensaje">
+        <button class="barra__enviar" type="submit" aria-label="Enviar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+    </div>
+    <div class="ideas">
+      <p>Toca una frase o escribe la tuya</p>
+      <button type="button" data-idea>quiero laser</button>
+      <button type="button" data-idea>cuanto es lo de las uñas de gel</button>
+      <button type="button" data-idea>lo de la papada q precio tiene</button>
+      <button type="button" data-idea>tengo manchas</button>
+      <button type="button" data-idea>me duele la espalda quiero un masaje</button>
+      <button type="button" data-idea>algo para la cara para una boda</button>
+      <button type="button" data-idea>me hice laser ayer y tengo la piel roja y me pica</button>
+      <button type="button" class="ideas__reiniciar" id="reiniciar">Empezar otra conversación</button>
+    </div>
+  </section>
+
+  <section class="lado-panel" aria-label="Lo que ve el centro">
+    <div class="panel__cab">
+      <p class="rotulo">Lo que ve el centro</p>
+      <fieldset class="precios">
+        <legend>Precios por WhatsApp</legend>
+        <label><input type="radio" name="precios" value="si" checked> Sí, los de vuestra tarifa</label>
+        <label><input type="radio" name="precios" value="no"> No, los confirma recepción</label>
+      </fieldset>
+    </div>
+    <nav class="pestanas" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="agenda">Agenda de la semana</button>
+      <button role="tab" aria-selected="false" data-tab="avisos">Avisos a recepción <span id="n-avisos"></span></button>
+    </nav>
+
+    <div class="pestana" id="tab-agenda" role="tabpanel">
+      <p class="explica">Agenda de ejemplo con vuestro horario de Google. Cada sala en su columna, y el asistente solo ofrece horas que caben en la sala de ese tratamiento.</p>
+      <div class="dias" id="dias"></div>
+      <div class="rejilla-marco"><div class="rejilla" id="rejilla"></div></div>
+      <div class="leyenda">
+        <span><i class="m-laser"></i>Láser</span><span><i class="m-facial"></i>Facial</span><span><i class="m-cuerpo"></i>Corporal</span><span><i class="m-unas"></i>Uñas, cera y pestañas</span>
+        <span><i class="m-asis"></i>La apuntó el asistente</span>
+      </div>
+    </div>
+
+    <div class="pestana" id="tab-avisos" role="tabpanel" hidden>
+      <p class="explica">Cada cita que apunta, cambia o anula el asistente, y cada vez que hace falta una persona, a recepción le llega un aviso con el resumen. Así nadie tiene que leerse el chat entero.</p>
+      <div id="avisos"></div>
+      <div class="resumen">
+        <p class="resumen__cuando">Cada día antes de abrir, el resumen</p>
+        <p id="resumen"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">Preparado por Julen Jiménez, de SeekIA, para Sinergy Esthetic. Diciembre de 2026.</footer>
+
+<script src="/sinergy/motor.js?v=1" defer></script>
+<script src="/sinergy/demo.js?v=1" defer></script>
+</body>
+</html>
