@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F7EEE8">
 <link rel="icon" type="image/png" href="/sinergy/logo.png">
 <link rel="preconnect" href="https://paneln8n.seekialabs.com" crossorigin>
-<link rel="stylesheet" href="/sinergy/demo.css?v=1">
+<link rel="stylesheet" href="/sinergy/demo.css?v=2">
 </head>
 <body>
 
@@ -34,6 +34,7 @@
       <div class="hilo" id="hilo" role="log" aria-live="polite">
         <div class="nota">Escribe como lo haría cualquier clienta, con prisa y sin explicarte mucho. Contesta el asistente de Sinergy, a cualquier hora.</div>
       </div>
+      <div class="respuestas" id="respuestas" hidden></div>
       <form class="barra" id="barra" autocomplete="off">
         <input class="barra__texto" id="texto" maxlength="800" placeholder="Escribe un mensaje" aria-label="Mensaje">
         <button class="barra__enviar" type="submit" aria-label="Enviar">
@@ -65,6 +66,7 @@
     </div>
     <nav class="pestanas" role="tablist">
       <button role="tab" aria-selected="true" data-tab="agenda">Agenda de la semana</button>
+      <button role="tab" aria-selected="false" data-tab="auto">Mensajes automáticos</button>
       <button role="tab" aria-selected="false" data-tab="avisos">Avisos a recepción <span id="n-avisos"></span></button>
     </nav>
 
@@ -78,20 +80,24 @@
       </div>
     </div>
 
+    <div class="pestana" id="tab-auto" role="tabpanel" hidden>
+      <p class="explica">Salen solos desde el WhatsApp del centro, calculados con la agenda. Toca «Contestar como…» para ver qué pasa cuando la clienta responde.</p>
+      <div id="auto"></div>
+    </div>
+
     <div class="pestana" id="tab-avisos" role="tabpanel" hidden>
       <p class="explica">Cada cita que apunta, cambia o anula el asistente, y cada vez que hace falta una persona, a recepción le llega un aviso con el resumen. Así nadie tiene que leerse el chat entero.</p>
       <div id="avisos"></div>
-      <div class="resumen">
-        <p class="resumen__cuando">Cada día antes de abrir, el resumen</p>
-        <p id="resumen"></p>
-      </div>
     </div>
   </section>
 </main>
 
-<footer class="pie">Preparado por Julen Jiménez, de SeekIA, para Sinergy Esthetic. Diciembre de 2026.</footer>
+<footer class="pie">
+  <span>Preparado por Julen Jiménez, de SeekIA, para Sinergy Esthetic. Diciembre de 2026.</span>
+  <button type="button" class="pie__reiniciar" id="reiniciar-demo">Reiniciar demo</button>
+</footer>
 
-<script src="/sinergy/motor.js?v=1" defer></script>
-<script src="/sinergy/demo.js?v=1" defer></script>
+<script src="/sinergy/motor.js?v=2" defer></script>
+<script src="/sinergy/demo.js?v=2" defer></script>
 </body>
 </html>

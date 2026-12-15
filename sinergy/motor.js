@@ -70,13 +70,18 @@ var MOTOR = (function () {
     });
     return out;
   }
-  // Las del asistente vienen de la página: {id, fecha, hora, dur, sala, servicio, nombre}
+  // Las del asistente vienen de la página: {id, fecha, hora, dur, sala, servicio, nombre}. Una cita de ejemplo que la página
+  // «adopta» (para contestar a un recordatorio) viaja con el mismo id y sustituye a la de ejemplo; si se anula, va con anulada: true.
   function propias(extra, f) {
-    return (extra || []).filter(function (c) { return c && c.fecha === f; }).map(function (c) {
-      var a = aMin(c.hora); return { id: c.id, sala: c.sala, fecha: f, ini: a, fin: a + (+c.dur || 30), trat: c.servicio, nombre: c.nombre, origen: 'asistente', confirmada: true };
+    return (extra || []).filter(function (c) { return c && c.fecha === f && !c.anulada; }).map(function (c) {
+      var a = aMin(c.hora);
+      return { id: c.id, sala: c.sala, fecha: f, ini: a, fin: a + (+c.dur || 30), trat: c.servicio, nombre: c.nombre, origen: c.origen || 'asistente', confirmada: c.confirmada !== undefined ? !!c.confirmada : true };
     });
   }
-  function citasDia(f, extra) { return base(f).concat(propias(extra, f)).sort(function (a, b) { return a.ini - b.ini; }); }
+  function citasDia(f, extra) {
+    var fuera = {}; (extra || []).forEach(function (c) { if (c && c.id) fuera[c.id] = 1; });
+    return base(f).filter(function (c) { return !fuera[c.id]; }).concat(propias(extra, f)).sort(function (a, b) { return a.ini - b.ini; });
+  }
 
   // Hora libre: dentro del horario, sin pisar otra cita de esa sala y, si es hoy, con 1 h de margen.
   function libre(f, sala, ini, dur, extra, ahora, ignorarId) {

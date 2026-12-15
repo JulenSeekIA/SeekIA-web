@@ -105,6 +105,29 @@ button { cursor: pointer; }
 .m-laser { background: var(--laser); } .m-facial { background: var(--facial); } .m-cuerpo { background: var(--cuerpo); } .m-unas { background: var(--unas); }
 .m-asis { background: #fff; outline: 2px solid var(--marca); outline-offset: -2px; }
 
+/* Respuestas rápidas y mensajes automáticos */
+.respuestas { display: flex; gap: 6px; padding: 0 12px 8px; }
+.respuestas button { flex: 1; background: #fff; border: 1px solid var(--linea); border-radius: 8px; padding: 8px; color: #1a6fb3; font-weight: 500; font-size: 14px; }
+.burb--auto { align-self: flex-start; background: #fff; border-left: 3px solid var(--marca); }
+.etq { display: block; font-size: 11px; color: var(--marca-osc); font-weight: 600; margin-bottom: 3px; }
+.auto__gusto { margin: 0 0 14px; padding: 10px 14px; background: #fff; border: 1px solid var(--linea); border-left: 4px solid var(--oro); border-radius: 8px; font-size: 14px; max-width: 760px; }
+.auto { border-top: 1px solid var(--linea); padding: 16px 0 8px; display: grid; grid-template-columns: 220px 1fr; gap: 18px; }
+.auto__gusto + .auto { border-top: 0; padding-top: 4px; }
+.auto h3 { margin: 0 0 4px; font: 400 19px/1.2 var(--serif); color: var(--cafe); }
+.auto__regla { margin: 0; font-size: 13px; color: var(--suave); }
+.auto__casos { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.caso { background: var(--wa-fondo); border-radius: 10px; padding: 10px 12px; }
+.caso__cuando { font-size: 12.5px; color: var(--marca-osc); font-weight: 600; margin: 0 0 6px; }
+.caso .burb { max-width: 100%; animation: none; padding-bottom: 8px; }
+.caso__botones { display: flex; gap: 6px; margin-top: 6px; }
+.caso__botones span { flex: 1; text-align: center; background: #fff; border-radius: 8px; padding: 6px; color: #1a6fb3; font-size: 13px; font-weight: 500; }
+.caso__pie { display: flex; justify-content: flex-end; margin-top: 8px; }
+.contestar { background: var(--cafe); color: #fff; border: 0; border-radius: 6px; padding: 6px 11px; font-size: 13px; }
+.contestar:hover { background: var(--marca-osc); }
+.pie { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+.pie__reiniciar { background: none; border: 0; padding: 0; color: var(--suave); font-size: 12.5px; }
+.pie__reiniciar:hover { color: var(--marca-osc); }
+
 /* Avisos y resumen */
 .aviso { border: 1px solid var(--linea); border-left: 4px solid var(--oro); border-radius: 8px; padding: 10px 14px; margin-bottom: 10px; background: #fff; animation: entra .25s ease-out; }
 .aviso--persona { border-left-color: var(--marca); }
@@ -113,9 +136,6 @@ button { cursor: pointer; }
 .aviso__tit time { font-weight: 400; color: var(--suave); margin-left: 6px; font-size: 13px; }
 .aviso__meta { font-size: 12.5px; color: var(--suave); margin-top: 4px !important; }
 .vacio { color: var(--suave); font-size: 14px; margin: 0 0 14px; }
-.resumen { margin-top: 18px; background: var(--wa-fondo); border-radius: 10px; padding: 12px 14px; max-width: 620px; }
-.resumen__cuando { margin: 0 0 6px; font-size: 12.5px; color: var(--marca-osc); font-weight: 600; }
-.resumen #resumen { margin: 0; background: #fff; border-radius: 8px; padding: 9px 12px; white-space: pre-wrap; }
 
 .pie { max-width: 1320px; margin: 0 auto; padding: 4px 28px 26px; color: var(--suave); font-size: 12.5px; }
 
@@ -133,6 +153,7 @@ button { cursor: pointer; }
   .cab__titulo { gap: 10px; }
   .lado-panel { padding: 14px; }
   .pestanas { gap: 18px; overflow-x: auto; }
+  .auto { grid-template-columns: 1fr; gap: 8px; }
   .precios { gap: 10px; }
   .precios legend { float: none; width: 100%; margin-bottom: 2px; }
 }
