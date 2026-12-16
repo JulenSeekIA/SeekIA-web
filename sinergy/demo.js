@@ -10,10 +10,18 @@
   var $ = function (s) { return document.querySelector(s); };
   var hilo = $('#hilo'), barra = $('#barra'), texto = $('#texto'), resp = $('#respuestas');
   var slug = (new URLSearchParams(location.search).get('d') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
-  var CLAVE = 'sinergy-demo:' + (slug || 'directo');
+  // Prueba con la ficha real de SaDPe (16 dic): ?ficha=<clave>. La clienta y su móvil están fijos en el servidor; la página solo manda la clave.
+  var FICHA = (new URLSearchParams(location.search).get('ficha') || '').replace(/[^a-zA-Z0-9]/g, '').slice(0, 40);
+  var CLAVE = 'sinergy-demo:' + (slug || 'directo') + (FICHA ? ':ficha' : '');
   // La pestaña de mensajes automáticos solo con ?extras=1: SaDPe ya manda recordatorios por su cuenta, se enseña en la llamada si hace falta.
   var EXTRAS = new URLSearchParams(location.search).get('extras') === '1';
   if (!EXTRAS) { $('[data-tab=auto]').remove(); $('#tab-auto').remove(); }
+  var TXT_FICHA = 'Prueba conectada a tu SaDPe. Escribes como la clienta que nos diste, desde su móvil, y el asistente ve su ficha real. Las reservas de esta prueba no se guardan en tu agenda.';
+  if (FICHA) {
+    ['hola', 'cuando tengo mi proxima cita', 'quiero lo mismo que la ultima vez', 'que me hice la ultima vez', 'con quien me lo hice']
+      .forEach(function (t, i) { var b = document.querySelectorAll('[data-idea]')[i]; if (b) b.textContent = t; });
+    var n0 = document.querySelector('#hilo .nota'); if (n0) n0.remove();
+  }
   var nuevoSid = function () { return 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); };
   var S = { sid: nuevoSid(), precios: true, citas: [], avisos: [], hilo: [], contexto: '', botones: null, confirmar: null, ocupado: false, dia: null, foco: null };
   var SALA = {}; M.SALAS.forEach(function (s) { SALA[s[0]] = s[1]; });
@@ -59,6 +67,10 @@
     b.appendChild(el('time', null, x.h || ''));
     hilo.appendChild(b);
   }
+  function cartelFicha() {
+    if (!FICHA || hilo.querySelector('.nota--ficha')) return;
+    hilo.insertBefore(el('div', 'nota nota--cita nota--ficha', TXT_FICHA), hilo.firstChild);
+  }
   function apunta(x) { S.hilo.push(x); pintarBurbuja(x); hilo.scrollTop = hilo.scrollHeight; guardar(); }
   function burbuja(quien, txt, etq) { apunta({ k: quien, t: txt, h: hora(), e: etq || '' }); }
   function nota(txt, cls) { apunta({ k: 'nota', t: txt, c: cls || '' }); }
@@ -99,6 +111,7 @@
     await espera(300);
     escribiendo(true);
     var cuerpo = { sessionId: S.sid, texto: txt, d: slug, precios: S.precios, citas: citasParaEnviar() };
+    if (FICHA) cuerpo.ficha = FICHA;
     if (S.contexto) cuerpo.contexto = S.contexto;
     try {
       var r = await llamar(cuerpo);
@@ -165,11 +178,13 @@
     S.sid = nuevoSid(); S.contexto = ''; S.confirmar = null; botones(null);
     S.citas.forEach(function (c) { c.mia = false; });
     S.hilo = []; hilo.innerHTML = '';
+    cartelFicha();
   }
   $('#reiniciar').addEventListener('click', function () {
     if (S.ocupado) return;
     nuevaConversacion();
-    nota('Conversación nueva. Escribe como si fueras otra clienta. Las citas de antes siguen en la agenda.');
+    nota(FICHA ? 'Conversación nueva. Sigues escribiendo como la clienta de la prueba. Las citas de antes siguen en la agenda.'
+      : 'Conversación nueva. Escribe como si fueras otra clienta. Las citas de antes siguen en la agenda.');
     refrescar();
   });
   $('#reiniciar-demo').addEventListener('click', function () {
@@ -417,6 +432,7 @@
   var habia = recuperar();
   document.querySelectorAll('input[name="precios"]').forEach(function (r) { r.checked = (r.value === 'si') === S.precios; });
   if (habia && S.hilo.length) { hilo.innerHTML = ''; S.hilo.forEach(pintarBurbuja); hilo.scrollTop = hilo.scrollHeight; }
+  cartelFicha();
   botones(S.botones);
   S.dia = primerDia();
   refrescar();
