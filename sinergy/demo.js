@@ -181,7 +181,7 @@
       if (!r.checked) return;
       S.precios = r.value === 'si';
       nota(S.precios
-        ? 'Ahora el asistente da precio solo de lo que tiene tarifa fija (uñas, cera, cejas y pestañas, masajes, higienes...). Láser, aparatología y lo demás, con la valoración gratuita.'
+        ? 'Ahora el asistente da precio solo de lo que tiene tarifa fija (uñas, cera, cejas y pestañas, masajes relajantes, higienes...). Láser, aparatología y lo demás, con la valoración gratuita.'
         : 'Ahora el asistente no da precios. Explica el tratamiento y lo que dura, ofrece hora, y el precio lo confirma recepción.');
     });
   });
