@@ -111,6 +111,7 @@
       escribiendo(false);
       if (confirma) confirmar(confirma);
       if (r.cita) aplicarCita(r.cita);
+      if (r.citas_extra) r.citas_extra.forEach(aplicarCita);
       if (r.aviso) nuevoAviso(r.aviso, true);
       guardar();
     } catch (e) {
