@@ -21,6 +21,16 @@
       "permanent": false
     },
     {
+      "source": "/demo/boters",
+      "destination": "https://paneln8n.seekialabs.com/webhook/boters-demo/chat",
+      "permanent": false
+    },
+    {
+      "source": "/demo/boters/",
+      "destination": "https://paneln8n.seekialabs.com/webhook/boters-demo/chat",
+      "permanent": false
+    },
+    {
       "source": "/demo/:lead",
       "destination": "https://paneln8n.seekialabs.com/webhook/demo/estetica/:lead",
       "permanent": false
