@@ -44,14 +44,14 @@
   // ---------- guardar la visita ----------
   function guardar() {
     try {
-      localStorage.setItem(CLAVE, JSON.stringify({ v: 2, sid: S.sid, precios: S.precios, citas: S.citas, avisos: S.avisos.slice(0, 40),
+      localStorage.setItem(CLAVE, JSON.stringify({ v: 3, sid: S.sid, precios: S.precios, citas: S.citas, avisos: S.avisos.slice(0, 40),
         hilo: S.hilo.slice(-160), contexto: S.contexto, botones: S.botones, confirmar: S.confirmar }));
     } catch (e) { /* modo privado o sin espacio: la demo sigue, solo que no se guarda */ }
   }
   function recuperar() {
     try {
       var g = JSON.parse(localStorage.getItem(CLAVE) || 'null');
-      if (!g || g.v !== 2) return false;  // v2 (16 dic): la visita de antes del arreglo de precios no se recupera
+      if (!g || g.v !== 3) return false;  // v3 (17 dic): la visita de antes del protocolo de Verónica no se recupera
       S.sid = g.sid || S.sid; S.precios = g.precios !== false; S.citas = g.citas || []; S.avisos = g.avisos || []; S.hilo = g.hilo || [];
       S.contexto = g.contexto || ''; S.botones = g.botones || null; S.confirmar = g.confirmar || null;
       return true;
@@ -197,7 +197,7 @@
       if (!r.checked) return;
       S.precios = r.value === 'si';
       nota(S.precios
-        ? 'Ahora el asistente da precio solo de lo que tiene tarifa fija (uñas, cera, cejas y pestañas, masajes relajantes, higienes...). Láser, aparatología y lo demás, con la valoración gratuita.'
+        ? 'Ahora el asistente sigue vuestro protocolo: precio y cita en lo directo (uñas, cera, pestañas, masajes, higienes...), y en lo de valoración, sin precio y solo la cita de información.'
         : 'Ahora el asistente no da precios. Explica el tratamiento y lo que dura, ofrece hora, y el precio lo confirma recepción.');
     });
   });

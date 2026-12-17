@@ -15,12 +15,12 @@ var MOTOR = (function () {
   // Citas de ejemplo por sala: [tratamiento, minutos]. Inventadas, con tratamientos y duraciones de su tarifa.
   var PLANT = {
     laser: [['Láser piernas enteras', 15], ['Láser axilas e ingles', 15], ['Láser piernas y axilas', 30], ['Láser espalda', 15], ['Láser facial completo', 15],
-      ['Valoración de láser', 30], ['Apilus eléctrica', 30], ['Eliminación de tatuaje 6 cm', 30], ['Láser brazos completos', 15], ['Láser ingles brasileñas', 15]],
+      ['Información de depilación láser', 30], ['Apilus eléctrica', 30], ['Eliminación de tatuaje 6 cm', 30], ['Láser brazos completos', 15], ['Láser ingles brasileñas', 15]],
     facial: [['Higiene facial básica', 60], ['Higiene combo', 60], ['HIFU papada', 30], ['HIFU rostro completo', 60], ['FHOS rostro completo', 30], ['Cápsula del tiempo', 60],
-      ['Microblading cejas', 120], ['Valoración facial', 30], ['Hollywood peel', 30], ['Plasma párpados', 90], ['Carbón activo + pixel', 45]],
+      ['Microblading cejas', 120], ['Información facial y corporal', 30], ['Hollywood peel', 30], ['Plasma párpados', 90], ['Carbón activo + pixel', 45]],
     cuerpo: [['Masaje descontracturante 45 min', 45], ['Presoterapia', 45], ['Titans 30', 45], ['LPG', 30], ['HIFU abdomen', 45], ['Chocolaterapia corporal', 90],
       ['Radiofrecuencia corporal', 30], ['Masaje relajante 60 min', 60], ['Drenaje linfático', 60], ['Maderoterapia', 45]],
-    unas: [['Esmaltado permanente de manos', 60], ['Pedicura completa', 60], ['Soft gel', 60], ['Lifting y tinte de pestañas', 60], ['Cera piernas enteras', 30],
+    unas: [['Esmaltado permanente de manos', 60], ['Pedicura completa', 60], ['Relleno pelo a pelo', 60], ['Lifting y tinte de pestañas', 60], ['Cera piernas enteras', 30],
       ['Diseño de cejas', 15], ['Relleno acrílicas', 75], ['Extensiones pelo a pelo', 75], ['Cera axilas e ingles', 15], ['Pedicura básica', 45]]
   };
   var NOMBRES = ['Laura M.', 'Marta G.', 'Noelia R.', 'Cristina P.', 'Paula S.', 'Raquel T.', 'Silvia B.', 'Núria C.', 'Montse F.', 'Lorena V.', 'Mireia A.',
