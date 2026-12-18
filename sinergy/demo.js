@@ -16,7 +16,14 @@
   // La pestaña de mensajes automáticos solo con ?extras=1: SaDPe ya manda recordatorios por su cuenta, se enseña en la llamada si hace falta.
   var EXTRAS = new URLSearchParams(location.search).get('extras') === '1';
   if (!EXTRAS) { $('[data-tab=auto]').remove(); $('#tab-auto').remove(); }
-  var TXT_FICHA = 'Prueba conectada a tu SaDPe. Escribes como la clienta que nos diste, desde su móvil, y el asistente ve su ficha real. Las reservas de esta prueba no se guardan en tu agenda.';
+  var TXT_FICHA = 'Prueba conectada a tu SaDPe. Escribes como la clienta que nos diste, desde su móvil. El asistente ve su ficha real y los huecos reales de vuestra agenda, con quién está libre a cada hora. Solo lee: lo que reserve aquí no se guarda en SaDPe.';
+  // Con la ficha real la agenda es la de SaDPe (18 dic): fuera los textos y las citas de ejemplo.
+  if (FICHA) {
+    var cn = document.querySelector('.cab__nota');
+    if (cn) cn.textContent = 'Con vuestro protocolo de atención, vuestra tarifa y vuestra agenda real de SaDPe, que el asistente consulta en cada mensaje sin tocarla. No se envía nada a nadie.';
+    var ex = document.querySelector('#tab-agenda .explica');
+    if (ex) ex.textContent = 'El asistente mira los huecos en vuestro SaDPe en el momento, por persona. Aquí solo se ven las citas que ha dejado en esta prueba, que no se guardan en SaDPe.';
+  }
   if (FICHA) {
     ['hola', 'cuando tengo mi proxima cita', 'quiero lo mismo que la ultima vez', 'que me hice la ultima vez', 'con quien me lo hice']
       .forEach(function (t, i) { var b = document.querySelectorAll('[data-idea]')[i]; if (b) b.textContent = t; });
@@ -44,14 +51,14 @@
   // ---------- guardar la visita ----------
   function guardar() {
     try {
-      localStorage.setItem(CLAVE, JSON.stringify({ v: 3, sid: S.sid, precios: S.precios, citas: S.citas, avisos: S.avisos.slice(0, 40),
+      localStorage.setItem(CLAVE, JSON.stringify({ v: 4, sid: S.sid, precios: S.precios, citas: S.citas, avisos: S.avisos.slice(0, 40),
         hilo: S.hilo.slice(-160), contexto: S.contexto, botones: S.botones, confirmar: S.confirmar }));
     } catch (e) { /* modo privado o sin espacio: la demo sigue, solo que no se guarda */ }
   }
   function recuperar() {
     try {
       var g = JSON.parse(localStorage.getItem(CLAVE) || 'null');
-      if (!g || g.v !== 3) return false;  // v3 (17 dic): la visita de antes del protocolo de Verónica no se recupera
+      if (!g || g.v !== 4) return false;  // v4 (18 dic): la visita de antes de la agenda real de SaDPe no se recupera
       S.sid = g.sid || S.sid; S.precios = g.precios !== false; S.citas = g.citas || []; S.avisos = g.avisos || []; S.hilo = g.hilo || [];
       S.contexto = g.contexto || ''; S.botones = g.botones || null; S.confirmar = g.confirmar || null;
       return true;
@@ -249,6 +256,7 @@
     for (var h = INI; h <= FIN; h += 60) { var sp = el('span', null, (h / 60) + ':00'); sp.style.top = ((h - INI) * K) + 'px'; horas.appendChild(sp); }
     g.appendChild(horas);
     var citas = M.citasDia(f, S.citas);
+    if (FICHA) citas = citas.filter(function (c) { return c.origen === 'asistente'; });  // agenda real: sin citas de ejemplo
     M.SALAS.forEach(function (s) {
       var col = el('div', 'col'); col.style.height = alto + 'px';
       for (var h = INI; h < FIN; h += 60) { var l = el('div', 'linea-h'); l.style.top = ((h - INI) * K) + 'px'; col.appendChild(l); }
